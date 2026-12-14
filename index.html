@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle wcLjh4yx</title>
+
+  <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+
+/* ===== ENCABEZADO ===== */
+
+header {
+    height: 70px;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+nav a {
+    text-decoration: none;
+    color: #374151;
+
+    margin-left: 25px;
+
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+
+/* ===== INICIO ===== */
+
+.inicio {
+
+    min-height: 520px;
+
+    padding: 70px 10%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #eaf2ff,
+        white
+    );
+}
+
+.contenido-inicio {
+    max-width: 600px;
+}
+
+.subtitulo {
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+.contenido-inicio h1 {
+
+    font-size: 48px;
+
+    line-height: 1.1;
+
+    margin-bottom: 20px;
+}
+
+.contenido-inicio p {
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    color: #4b5563;
+
+    margin-bottom: 25px;
+}
+
+.contenido-inicio button {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 30px;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.contenido-inicio button:hover {
+
+    background: #1d4ed8;
+}
+
+
+/* ===== TARJETA DEL INICIO ===== */
+
+.imagen-inicio {
+
+    width: 280px;
+
+    height: 280px;
+
+    background: white;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(37,99,235,0.15);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 85px;
+
+    text-align: center;
+}
+
+.imagen-inicio span {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #374151;
+
+    margin-top: 15px;
+}
+
+
+/* ===== MATERIAS ===== */
+
+.materias {
+
+    padding: 70px 10%;
+
+    text-align: center;
+}
+
+.materias h2 {
+
+    font-size: 34px;
+
+    margin-bottom: 10px;
+}
+
+.materias > p {
+
+    color: #6b7280;
+
+    margin-bottom: 35px;
+}
+
+.tarjetas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* ===== TARJETAS ===== */
+
+.tarjeta {
+
+    background: white;
+
+    padding: 28px 20px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.07);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,0.12);
+}
+
+.tarjeta span {
+
+    font-size: 45px;
+}
+
+.tarjeta h3 {
+
+    font-size: 22px;
+
+    margin: 15px 0 10px;
+}
+
+.tarjeta p {
+
+    color: #6b7280;
+
+    line-height: 1.5;
+}
+
+
+/* ===== CUESTIONARIO ===== */
+
+.cuestionario {
+
+    padding: 70px 10%;
+
+    background: #eaf2ff;
+
+    text-align: center;
+}
+
+.quiz-box {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 30px
+        rgba(0,0,0,0.08);
+}
+
+#materiaSeleccionada {
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.quiz-box h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+}
+
+.question {
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin: 25px 0;
+}
+
+.answers {
+
+    display: grid;
+
+    gap: 12px;
+}
+
+.answer {
+
+    background: #f3f4f6;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    text-align: left;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.answer:hover {
+
+    background: #dbeafe;
+}
+
+.next {
+
+    margin-top: 20px;
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 12px 25px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.result {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin: 20px 0;
+}
+
+
+/* ===== PIE DE PÁGINA ===== */
+
+footer {
+
+    background: #111827;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+/* ===== CELULAR ===== */
+
+@media (max-width: 900px) {
+
+    .tarjetas {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .inicio {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        display: none;
+    }
+
+    .contenido-inicio h1 {
+
+        font-size: 36px;
+    }
+
+    .tarjetas {
+
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-inicio {
+
+        width: 220px;
+
+        height: 220px;
+    }
+}
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducaWeb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 EducaWeb</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#materias">Materias</a>
+        <a href="#quiz">Cuestionario</a>
+    </nav>
+</header>
+
+<section id="inicio" class="inicio">
+
+    <div class="contenido-inicio">
+
+        <p class="subtitulo">APRENDE • PRACTICA • MEJORA</p>
+
+        <h1>
+            Aprende de una forma
+            más fácil y divertida.
+        </h1>
+
+        <p>
+            Selecciona una materia, estudia un tema
+            y comprueba tus conocimientos mediante
+            cuestionarios interactivos.
+        </p>
+
+        <button onclick="irMaterias()">
+            Comenzar
+        </button>
+
+    </div>
+
+    <div class="imagen-inicio">
+        🎓
+        <span>Tu aprendizaje empieza aquí</span>
+    </div>
+
+</section>
+
+
+<section id="materias" class="materias">
+
+    <h2>Elige una materia</h2>
+
+    <p>
+        Selecciona una de las materias disponibles.
+    </p>
+
+    <div class="tarjetas">
+
+        <button class="tarjeta"
+        onclick="seleccionarMateria('Matemáticas')">
+
+            <span>🧮</span>
+
+            <h3>Matemáticas</h3>
+
+            <p>
+                Operaciones, fracciones y
+                ecuaciones básicas.
+            </p>
+
+        </button>
+
+
+        <button class="tarjeta"
+        onclick="seleccionarMateria('Ciencias')">
+
+            <span>🔬</span>
+
+            <h3>Ciencias</h3>
+
+            <p>
+                Cuerpo humano, animales,
+                plantas y energía.
+            </p>
+
+        </button>
+
+
+        <button class="tarjeta"
+        onclick="seleccionarMateria('Historia')">
+
+            <span>📜</span>
+
+            <h3>Historia</h3>
+
+            <p>
+                Acontecimientos y personajes
+                importantes.
+            </p>
+
+        </button>
+
+
+        <button class="tarjeta"
+        onclick="seleccionarMateria('Inglés')">
+
+            <span>🇬🇧</span>
+
+            <h3>Inglés</h3>
+
+            <p>
+                Vocabulario, frases y
+                conceptos básicos.
+            </p>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="quiz" class="cuestionario">
+
+    <div class="quiz-box">
+
+        <p id="materiaSeleccionada">
+            Selecciona una materia para comenzar.
+        </p>
+
+        <h2>Cuestionario</h2>
+
+        <div id="quizContent">
+
+            <p>
+                Cuando selecciones una materia
+                aparecerá aquí el cuestionario.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 EducaWeb | Proyecto de grado
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+  <script>
+    // ==============================
+// PREGUNTAS DE EDUCAWEB
+// ==============================
+
+const cuestionarios = {
+
+    "Matemáticas": [
+
+        {
+            pregunta: "¿Cuánto es 8 + 7?",
+
+            opciones: [
+                "12",
+                "15",
+                "16",
+                "18"
+            ],
+
+            correcta: 1
+        },
+
+        {
+            pregunta: "¿Cuánto es 5 × 6?",
+
+            opciones: [
+                "20",
+                "25",
+                "30",
+                "35"
+            ],
+
+            correcta: 2
+        },
+
+        {
+            pregunta: "¿Cuál es la mitad de 10?",
+
+            opciones: [
+                "2",
+                "4",
+                "5",
+                "8"
+            ],
+
+            correcta: 2
+        }
+
+    ],
+
+
+    "Ciencias": [
+
+        {
+            pregunta:
+            "¿Qué necesitan principalmente las plantas para realizar la fotosíntesis?",
+
+            opciones: [
+                "Luz solar",
+                "Arena",
+                "Plástico",
+                "Metal"
+            ],
+
+            correcta: 0
+        },
+
+        {
+            pregunta:
+            "¿Cuál es el órgano principal del sistema circulatorio?",
+
+            opciones: [
+                "Pulmón",
+                "Corazón",
+                "Estómago",
+                "Cerebro"
+            ],
+
+            correcta: 1
+        },
+
+        {
+            pregunta:
+            "¿En qué planeta vivimos?",
+
+            opciones: [
+                "Marte",
+                "Venus",
+                "Tierra",
+                "Júpiter"
+            ],
+
+            correcta: 2
+        }
+
+    ],
+
+
+    "Historia": [
+
+        {
+            pregunta:
+            "¿En qué continente se encuentra Ecuador?",
+
+            opciones: [
+                "Asia",
+                "América",
+                "Europa",
+                "África"
+            ],
+
+            correcta: 1
+        },
+
+        {
+            pregunta:
+            "¿Quién fue Simón Bolívar?",
+
+            opciones: [
+                "Un músico",
+                "Un científico",
+                "Un líder de la independencia",
+                "Un pintor"
+            ],
+
+            correcta: 2
+        },
+
+        {
+            pregunta:
+            "¿Cuál es la capital de Ecuador?",
+
+            opciones: [
+                "Guayaquil",
+                "Quito",
+                "Cuenca",
+                "Loja"
+            ],
+
+            correcta: 1
+        }
+
+    ],
+
+
+    "Inglés": [
+
+        {
+            pregunta:
+            "¿Qué significa 'Hello'?",
+
+            opciones: [
+                "Adiós",
+                "Gracias",
+                "Hola",
+                "Por favor"
+            ],
+
+            correcta: 2
+        },
+
+        {
+            pregunta:
+            "¿Qué significa 'Book'?",
+
+            opciones: [
+                "Libro",
+                "Mesa",
+                "Casa",
+                "Lápiz"
+            ],
+
+            correcta: 0
+        },
+
+        {
+            pregunta:
+            "¿Qué significa 'Good morning'?",
+
+            opciones: [
+                "Buenas noches",
+                "Buenos días",
+                "Buenas tardes",
+                "Hasta luego"
+            ],
+
+            correcta: 1
+        }
+
+    ]
+
+};
+
+
+// ==============================
+// VARIABLES
+// ==============================
+
+let materiaActual = "";
+
+let preguntaActual = 0;
+
+let puntos = 0;
+
+let respuestaSeleccionada = null;
+
+
+// ==============================
+// BOTÓN COMENZAR
+// ==============================
+
+function irMaterias() {
+
+    document
+        .getElementById("materias")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+
+// ==============================
+// SELECCIONAR MATERIA
+// ==============================
+
+function seleccionarMateria(materia) {
+
+    materiaActual = materia;
+
+    preguntaActual = 0;
+
+    puntos = 0;
+
+    respuestaSeleccionada = null;
+
+    document
+        .getElementById("materiaSeleccionada")
+        .textContent =
+        "Materia seleccionada: " + materia;
+
+    document
+        .getElementById("quiz")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    mostrarPregunta();
+}
+
+
+// ==============================
+// MOSTRAR PREGUNTA
+// ==============================
+
+function mostrarPregunta() {
+
+    const preguntas =
+        cuestionarios[materiaActual];
+
+    const pregunta =
+        preguntas[preguntaActual];
+
+    const contenido =
+        document.getElementById("quizContent");
+
+
+    contenido.innerHTML = `
+
+        <p>
+            Pregunta
+            ${preguntaActual + 1}
+            de
+            ${preguntas.length}
+        </p>
+
+        <div class="question">
+
+            ${pregunta.pregunta}
+
+        </div>
+
+
+        <div class="answers">
+
+            ${pregunta.opciones.map(
+
+                (opcion, indice) => `
+
+                <button
+
+                    class="answer"
+
+                    onclick="
+                    seleccionarRespuesta(${indice})
+                    "
+                >
+
+                    ${String.fromCharCode(65 + indice)})
+                    ${opcion}
+
+                </button>
+
+            `
+
+            ).join("")}
+
+        </div>
+
+
+        <button
+            class="next"
+            onclick="siguientePregunta()"
+        >
+
+            ${
+                preguntaActual ===
+                preguntas.length - 1
+
+                ? "Ver resultado"
+
+                : "Siguiente"
+            }
+
+        </button>
+
+    `;
+}
+
+
+// ==============================
+// SELECCIONAR RESPUESTA
+// ==============================
+
+function seleccionarRespuesta(indice) {
+
+    respuestaSeleccionada = indice;
+
+
+    document
+        .querySelectorAll(".answer")
+        .forEach(
+
+            (boton, i) => {
+
+                if (i === indice) {
+
+                    boton.style.background =
+                        "#bfdbfe";
+
+                } else {
+
+                    boton.style.background =
+                        "#f3f4f6";
+
+                }
+
+            }
+
+        );
+}
+
+
+// ==============================
+// SIGUIENTE PREGUNTA
+// ==============================
+
+function siguientePregunta() {
+
+    if (respuestaSeleccionada === null) {
+
+        alert(
+            "Selecciona una respuesta antes de continuar."
+        );
+
+        return;
+    }
+
+
+    const pregunta =
+        cuestionarios
+        [materiaActual]
+        [preguntaActual];
+
+
+    if (
+        respuestaSeleccionada ===
+        pregunta.correcta
+    ) {
+
+        puntos++;
+
+    }
+
+
+    respuestaSeleccionada = null;
+
+    preguntaActual++;
+
+
+    if (
+        preguntaActual <
+        cuestionarios[materiaActual].length
+    ) {
+
+        mostrarPregunta();
+
+    } else {
+
+        mostrarResultado();
+
+    }
+}
+
+
+// ==============================
+// MOSTRAR RESULTADO
+// ==============================
+
+function mostrarResultado() {
+
+    const total =
+        cuestionarios[materiaActual].length;
+
+
+    const porcentaje =
+        Math.round(
+            (puntos / total) * 100
+        );
+
+
+    let mensaje;
+
+
+    if (porcentaje >= 90) {
+
+        mensaje = "¡Excelente! 🎉";
+
+    }
+
+    else if (porcentaje >= 70) {
+
+        mensaje = "¡Muy bien! 👍";
+
+    }
+
+    else if (porcentaje >= 50) {
+
+        mensaje = "Puedes mejorar. 💪";
+
+    }
+
+    else {
+
+        mensaje = "Sigue practicando. 📚";
+
+    }
+
+
+    document
+        .getElementById("quizContent")
+        .innerHTML = `
+
+        <div class="result">
+
+            ${mensaje}
+
+        </div>
+
+
+        <p>
+
+            Obtuviste
+
+            <strong>
+                ${puntos}
+            </strong>
+
+            de
+
+            <strong>
+                ${total}
+            </strong>
+
+            respuestas correctas.
+
+        </p>
+
+
+        <p>
+
+            Tu puntuación es del
+
+            <strong>
+                ${porcentaje}%
+            </strong>.
+
+        </p>
+
+
+        <button
+            class="next"
+            onclick="
+            seleccionarMateria('${materiaActual}')
+            "
+        >
+
+            Intentar nuevamente
+
+        </button>
+
+    `;
+}
+  </script>
+</body>
+</html>
